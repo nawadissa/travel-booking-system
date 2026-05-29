@@ -1,7 +1,7 @@
 async function dashboard() {
 
     const response = await fetch(
-      'https://your-render-api.onrender.com/api/admin/dashboard'
+      'https://travel-booking-system-xkui.onrender.com/api/admin/dashboard'
     );
   
     const data = await response.json();

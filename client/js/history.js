@@ -1,7 +1,7 @@
 async function loadHistory() {
 
     const response = await fetch(
-      'https://your-render-api.onrender.com/api/bookings'
+      'https://travel-booking-system-xkui.onrender.com/api/bookings'
     );
   
     const data = await response.json();

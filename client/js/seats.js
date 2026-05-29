@@ -1,7 +1,10 @@
 const seats = document.querySelectorAll('.seat');
 
-seats.forEach(seat => {
+seats.forEach((seat) => {
+
   seat.addEventListener('click', async () => {
+
+    localStorage.setItem('seat', seat.innerText);
 
     const bookingData = {
       name: localStorage.getItem('name'),
@@ -10,15 +13,28 @@ seats.forEach(seat => {
       seatNumber: seat.innerText
     };
 
-    await fetch('https://your-render-api.onrender.com/api/bookings', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(bookingData)
-    });
+    try {
 
+      await fetch(
+        'https://travel-booking-system-xkui.onrender.com/api/bookings',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(bookingData)
+        }
+      );
+
+    } catch (error) {
+
+      console.log(error);
+
+    }
+
+    // redirection même si erreur serveur
     window.location.href = 'confirmation.html';
-  });
-});
 
+  });
+
+});
